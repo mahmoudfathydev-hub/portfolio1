@@ -29,11 +29,7 @@ const About = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Profile Image */}
-            <div
-              className="relative"
-              data-aos="flip-right"
-              data-aos-delay="200"
-            >
+            <div className="relative animate-fade-in">
               <div className="aspect-square rounded-2xl overflow-hidden border-4 border-purple-600/30">
                 <img
                   src="https://picsum.photos/seed/profile/500/500.jpg"
@@ -47,7 +43,10 @@ const About = () => {
             </div>
 
             {/* About Content */}
-            <div className="space-y-6" data-aos="fade-up" data-aos-delay="400">
+            <div
+              className="space-y-6 animate-fade-in"
+              style={{ animationDelay: "200ms" }}
+            >
               <Card className="bg-black/40 backdrop-blur-md border border-purple-900/30 hover:border-purple-600/50 transition-all duration-300 hover:bg-purple-900/10">
                 <CardContent className="p-8">
                   <h3 className="text-2xl font-semibold text-white mb-4">

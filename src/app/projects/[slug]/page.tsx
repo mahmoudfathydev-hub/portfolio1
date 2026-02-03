@@ -2,8 +2,6 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import { NewButton } from "@/components/ui/new-button";
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { ProjectOverview } from "@/components/projects/ProjectOverview";
@@ -20,23 +18,16 @@ export default function ProjectDetail() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Initialize AOS only if it hasn't been initialized
-    if (typeof window !== "undefined" && !(window as any).AOS) {
-      AOS.init({
-        duration: 1000,
-        once: true,
-        offset: 100,
-      });
-    }
-
     const slug = params.slug as string;
     const projectInfo = projectsData.projects.find((p) => p.slug === slug);
 
     if (projectInfo) {
       setProject(projectInfo);
+    } else {
+      router.push("/gallery");
     }
     setLoading(false);
-  }, [params.slug]);
+  }, [params.slug, router]);
 
   const handleBack = () => {
     router.push("/#projects");

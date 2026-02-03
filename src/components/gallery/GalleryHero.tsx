@@ -27,20 +27,15 @@ export function GalleryHero() {
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div
-              className="text-center"
-              data-aos="fade-up"
-              data-aos-delay="100"
-            >
+            <div className="text-center animate-fade-in">
               <div className="text-3xl font-bold text-purple-500">
                 {totalImages}+
               </div>
-              <div className="text-gray-400">Total Images</div>
+              <div className="text-gray-400">Design Samples</div>
             </div>
             <div
-              className="text-center"
-              data-aos="fade-up"
-              data-aos-delay="200"
+              className="text-center animate-fade-in"
+              style={{ animationDelay: "100ms" }}
             >
               <div className="text-3xl font-bold text-purple-500">
                 {totalProjects}
@@ -48,9 +43,8 @@ export function GalleryHero() {
               <div className="text-gray-400">Projects</div>
             </div>
             <div
-              className="text-center"
-              data-aos="fade-up"
-              data-aos-delay="300"
+              className="text-center animate-fade-in"
+              style={{ animationDelay: "200ms" }}
             >
               <div className="text-3xl font-bold text-purple-500">100%</div>
               <div className="text-gray-400">Original Work</div>
