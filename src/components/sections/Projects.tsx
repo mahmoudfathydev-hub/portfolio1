@@ -4,9 +4,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { NewButton } from "@/components/ui/new-button";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Github, Calendar } from "lucide-react";
+import Image from "next/image";
 import projectsData from "@/data/projects.json";
+import { memo } from "react";
 
-const Projects = () => {
+const Projects = memo(() => {
   const projects = projectsData.projects;
 
   return (
@@ -54,8 +56,6 @@ const Projects = () => {
                 className={`relative flex items-center mb-12 ${
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                 }`}
-                data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
-                data-aos-delay={index * 150}
               >
                 {/* Timeline Dot */}
                 <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-purple-600 rounded-full border-4 border-purple-900 hidden md:block z-10">
@@ -82,12 +82,16 @@ const Projects = () => {
 
                     {/* Project Image */}
                     <div className="relative h-48 overflow-hidden">
-                      <img
+                      <Image
                         src={
                           project.images[0]?.img || "/images/placeholder.png"
                         }
                         alt={project.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-300"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+                        placeholder="blur"
+                        blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
@@ -139,7 +143,7 @@ const Projects = () => {
           </div>
 
           {/* Load More Button */}
-          <div className="text-center mt-16" data-aos="zoom-in">
+          <div className="text-center mt-16">
             <NewButton variant="outline" size="lg" className="px-8 py-4">
               Load Archive
             </NewButton>
@@ -148,6 +152,8 @@ const Projects = () => {
       </div>
     </section>
   );
-};
+});
+
+Projects.displayName = "Projects";
 
 export default Projects;

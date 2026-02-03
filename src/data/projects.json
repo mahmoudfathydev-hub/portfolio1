@@ -58,34 +58,6 @@
         {
           "id": 4,
           "img": "/images/courses.png"
-        },
-        {
-          "id": 5,
-          "img": "/images/courses2.png"
-        },
-        {
-          "id": 6,
-          "img": "/images/chat.png"
-        },
-        {
-          "id": 7,
-          "img": "/images/FAQ.png"
-        },
-        {
-          "id": 8,
-          "img": "/images/aboutus.png"
-        },
-        {
-          "id": 9,
-          "img": "/images/contact.png"
-        },
-        {
-          "id": 10,
-          "img": "/images/LoginEZY.png"
-        },
-        {
-          "id": 11,
-          "img": "/images/signin.png"
         }
       ],
       "netlify": "https://ezy-skills.netlify.app/",
@@ -150,51 +122,11 @@
         },
         {
           "id": 3,
-          "img": "/images/cartopiastore1.1.png"
-        },
-        {
-          "id": 4,
           "img": "/images/cartopiastore2.png"
         },
         {
-          "id": 5,
-          "img": "/images/cartopiastore2.2.png"
-        },
-        {
-          "id": 6,
+          "id": 4,
           "img": "/images/cartopiastore3.png"
-        },
-        {
-          "id": 7,
-          "img": "/images/cartopiastore3.3.png"
-        },
-        {
-          "id": 8,
-          "img": "/images/cartopiastore4.png"
-        },
-        {
-          "id": 9,
-          "img": "/images/cartopiastore4.4.png"
-        },
-        {
-          "id": 10,
-          "img": "/images/cartopiastore4.4-1.png"
-        },
-        {
-          "id": 11,
-          "img": "/images/cartopiastore5.png"
-        },
-        {
-          "id": 12,
-          "img": "/images/cartopiastore5.5.png"
-        },
-        {
-          "id": 13,
-          "img": "/images/cartopiastore6.png"
-        },
-        {
-          "id": 14,
-          "img": "/images/cartopiastore7.png"
         }
       ],
       "netlify": "https://cartopia-hup.netlify.app/",
@@ -252,14 +184,6 @@
         {
           "id": 4,
           "img": "/images/contactahmed.png"
-        },
-        {
-          "id": 5,
-          "img": "/images/projectsahmed.png"
-        },
-        {
-          "id": 6,
-          "img": "/images/projectahmed.png"
         }
       ],
       "vercel": "https://ahmed-maher-three.vercel.app/",
@@ -323,39 +247,7 @@
         },
         {
           "id": 4,
-          "img": "/images/sch.png"
-        },
-        {
-          "id": 5,
-          "img": "/images/trainee.png"
-        },
-        {
-          "id": 6,
-          "img": "/images/role.png"
-        },
-        {
-          "id": 7,
           "img": "/images/dashboaard.png"
-        },
-        {
-          "id": 8,
-          "img": "/images/traineeinfo.png"
-        },
-        {
-          "id": 9,
-          "img": "/images/members.png"
-        },
-        {
-          "id": 10,
-          "img": "/images/schcap.png"
-        },
-        {
-          "id": 11,
-          "img": "/images/payment.png"
-        },
-        {
-          "id": 12,
-          "img": "/images/chatelite.png"
         }
       ],
       "vercel": "https://elite-gym-umber.vercel.app/",

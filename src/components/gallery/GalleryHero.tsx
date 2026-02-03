@@ -1,8 +1,9 @@
-import { categories, galleryImages } from "./galleryData";
+import { galleryImages } from "./galleryData";
 
 export function GalleryHero() {
   const totalImages = galleryImages.length;
-  const totalProjects = categories.length;
+  const totalProjects = new Set(galleryImages.map((img) => img.projectName))
+    .size;
 
   return (
     <section className="py-20 relative overflow-hidden">
@@ -14,7 +15,7 @@ export function GalleryHero() {
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center" data-aos="fade-up">
+        <div className="text-center animate-fade-in">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
             Project <span className="text-purple-500">Gallery</span>
           </h1>

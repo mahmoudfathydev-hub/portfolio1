@@ -32,52 +32,32 @@ const Hero = () => {
       </div>
 
       <div className="container mx-auto px-6 text-center relative z-10">
-        <div className="text-center max-w-310 mx-auto" data-aos="fade-up">
+        <div className="text-center max-w-310 mx-auto animate-fade-in">
           {/* Available Badge */}
-          <Badge
-            className="mb-6 bg-purple-600/20 text-purple-400 border-purple-600/50 px-4 py-2"
-            data-aos="zoom-in"
-            data-aos-delay="200"
-          >
+          <Badge className="mb-6 bg-purple-600/20 text-purple-400 border-purple-600/50 px-4 py-2">
             AVAILABLE FOR HIGH-SCALE PROJECTS
           </Badge>
 
           {/* Main Title */}
-          <h1
-            className="text-6xl md:text-8xl lg:text-9xl font-bold text-white mb-8 leading-tight"
-            data-aos="fade-left"
-            data-aos-delay="400"
-          >
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold text-white mb-8 leading-tight">
             Building Digital
             <span className="block text-purple-500">Architectures</span>
           </h1>
 
           {/* Subtitle */}
-          <p
-            className="text-2xl md:text-3xl text-gray-300 mb-12 max-w-3xl mx-auto font-light"
-            data-aos="fade-right"
-            data-aos-delay="600"
-          >
+          <p className="text-2xl md:text-3xl text-gray-300 mb-12 max-w-3xl mx-auto font-light">
             Senior Frontend Architect specializing in React & Next.js
           </p>
 
           {/* Description */}
-          <p
-            className="text-xl text-gray-400 mb-16 max-w-4xl mx-auto font-light leading-relaxed"
-            data-aos="flip-up"
-            data-aos-delay="800"
-          >
+          <p className="text-xl text-gray-400 mb-16 max-w-4xl mx-auto font-light leading-relaxed">
             Crafting exceptional digital experiences with cutting-edge
             technologies, scalable architectures, and pixel-perfect
             implementations.
           </p>
 
           {/* CTA Buttons */}
-          <div
-            className="flex flex-col sm:flex-row gap-4 justify-center max-w-310 mx-auto"
-            data-aos="fade-up"
-            data-aos-delay="800"
-          >
+          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-310 mx-auto">
             <NewButton size="lg" className="px-8 py-4 text-lg">
               View My Work
             </NewButton>
@@ -91,11 +71,7 @@ const Hero = () => {
           </div>
 
           {/* Scroll Indicator */}
-          <div
-            className="absolute bottom-8 left-1/2 transform -translate-x-1/2 max-w-310 mx-auto text-center"
-            data-aos="fade-up"
-            data-aos-delay="1000"
-          >
+          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 max-w-310 mx-auto text-center">
             <div className="animate-bounce">
               <div className="w-6 h-10 border-2 border-purple-500 rounded-full flex justify-center">
                 <div className="w-1 h-3 bg-purple-500 rounded-full mt-2 animate-pulse"></div>

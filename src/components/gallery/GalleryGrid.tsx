@@ -1,13 +1,16 @@
+import React from "react";
 import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
+import { useMemo } from "react";
 
 interface GalleryImage {
   id: number;
   src: string;
   alt: string;
-  category: string;
   tags: string[];
   title: string;
   description: string;
+  projectName: string;
 }
 
 interface GalleryGridProps {
@@ -16,29 +19,32 @@ interface GalleryGridProps {
   onImageClick: (image: GalleryImage) => void;
 }
 
-export function GalleryGrid({
+export const GalleryGrid = React.memo(function GalleryGrid({
   images,
   viewMode,
   onImageClick,
 }: GalleryGridProps) {
+  // Memoize the images array to prevent unnecessary re-renders
+  const memoizedImages = useMemo(() => images, [images]);
   return (
     <>
       {viewMode === "grid" ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-          {images.map((image, index) => (
+          {memoizedImages.map((image, index) => (
             <div
               key={image.id}
               className="group relative overflow-hidden rounded-2xl border border-gray-800/50 hover:border-purple-600/50 transition-all duration-500 cursor-pointer bg-gray-900/30 backdrop-blur-sm hover:shadow-2xl hover:shadow-purple-600/20 hover:scale-105"
               onClick={() => onImageClick(image)}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
             >
               <div className="aspect-video relative overflow-hidden bg-gradient-to-br from-gray-900 to-black">
-                <img
+                <Image
                   src={image.src}
                   alt={image.alt}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  loading="lazy"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-700"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  placeholder="blur"
+                  blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500">
                   <div className="absolute bottom-4 left-4 right-4">
@@ -76,7 +82,13 @@ export function GalleryGrid({
               </div>
               <div className="p-4 bg-gradient-to-t from-gray-900/50 to-transparent">
                 <div className="flex flex-wrap gap-1">
-                  {image.tags.slice(0, 2).map((tag) => (
+                  <Badge
+                    variant="secondary"
+                    className="text-xs bg-purple-600/20 text-purple-300 border-purple-600/30"
+                  >
+                    {image.projectName}
+                  </Badge>
+                  {image.tags.slice(0, 1).map((tag) => (
                     <Badge
                       key={tag}
                       variant="secondary"
@@ -85,14 +97,6 @@ export function GalleryGrid({
                       {tag}
                     </Badge>
                   ))}
-                  {image.tags.length > 2 && (
-                    <Badge
-                      variant="secondary"
-                      className="text-xs bg-gray-700/30 text-gray-400 border-gray-600/30"
-                    >
-                      +{image.tags.length - 2}
-                    </Badge>
-                  )}
                 </div>
               </div>
             </div>
@@ -100,20 +104,21 @@ export function GalleryGrid({
         </div>
       ) : (
         <div className="space-y-6">
-          {images.map((image, index) => (
+          {memoizedImages.map((image, index) => (
             <div
               key={image.id}
               className="flex gap-8 p-8 rounded-2xl border border-gray-800/50 hover:border-purple-600/50 transition-all duration-500 cursor-pointer bg-gray-900/20 backdrop-blur-sm hover:shadow-2xl hover:shadow-purple-600/20"
               onClick={() => onImageClick(image)}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
             >
-              <div className="w-64 h-48 flex-shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-gray-900 to-black border border-gray-800/50">
-                <img
+              <div className="w-64 h-48 flex-shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-gray-900 to-black border border-gray-800/50 relative">
+                <Image
                   src={image.src}
                   alt={image.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="256px"
+                  placeholder="blur"
+                  blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
                 />
               </div>
               <div className="flex-1">
@@ -124,7 +129,13 @@ export function GalleryGrid({
                   {image.description}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {image.tags.map((tag) => (
+                  <Badge
+                    variant="secondary"
+                    className="text-sm bg-purple-600/20 text-purple-300 border-purple-600/30"
+                  >
+                    {image.projectName}
+                  </Badge>
+                  {image.tags.slice(0, 2).map((tag) => (
                     <Badge
                       key={tag}
                       variant="secondary"
@@ -141,4 +152,4 @@ export function GalleryGrid({
       )}
     </>
   );
-}
+});

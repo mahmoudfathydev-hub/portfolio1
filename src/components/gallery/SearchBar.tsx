@@ -7,7 +7,7 @@ interface SearchBarProps {
 
 export function SearchBar({ searchTerm, onSearchChange }: SearchBarProps) {
   return (
-    <div className="relative flex-1 max-w-md" data-aos="fade-right">
+    <div className="relative flex-1 max-w-md animate-fade-in">
       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
       <input
         type="text"

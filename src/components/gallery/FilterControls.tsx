@@ -27,7 +27,7 @@ export function FilterControls({
       <div className="flex flex-col lg:flex-row gap-8 items-center justify-center">
         <SearchBar searchTerm={searchTerm} onSearchChange={onSearchChange} />
 
-        <div className="flex items-center gap-4" data-aos="fade-left">
+        <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 bg-gray-900/50 backdrop-blur-sm rounded-lg p-1 border border-gray-800/50">
             <NewButton
               variant={viewMode === "grid" ? "default" : "ghost"}
@@ -49,7 +49,7 @@ export function FilterControls({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-3 justify-center" data-aos="fade-up">
+      <div className="flex flex-wrap gap-3 justify-center">
         {categories.map((category) => (
           <NewButton
             key={category.id}

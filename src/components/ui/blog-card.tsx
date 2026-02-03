@@ -1,70 +1,67 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { Card, CardContent, CardHeader, CardTitle } from "./card"
-import { Badge } from "./badge"
-import { Button } from "./button"
-import { Calendar, Clock, ArrowRight } from "lucide-react"
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Card, CardContent, CardHeader, CardTitle } from "./card";
+import { Badge } from "./badge";
+import { Button } from "./button";
+import { Calendar, Clock, ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 interface BlogCardProps {
-  title: string
-  excerpt: string
-  date: string
-  readTime: string
-  category: string
-  image: string
-  slug: string
-  className?: string
-  aosDelay?: number
+  title: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  category: string;
+  image: string;
+  slug: string;
+  className?: string;
 }
 
 const BlogCard = React.forwardRef<HTMLDivElement, BlogCardProps>(
-  ({ 
-    title, 
-    excerpt, 
-    date, 
-    readTime, 
-    category, 
-    image, 
-    slug, 
-    className,
-    aosDelay = 0
-  }, ref) => {
+  (
+    { title, excerpt, date, readTime, category, image, slug, className },
+    ref,
+  ) => {
     const getCategoryColor = (category: string) => {
       const colors: { [key: string]: string } = {
-        'React': 'bg-blue-600/20 text-blue-400 border-blue-600/30',
-        'Next.js': 'bg-gray-600/20 text-gray-400 border-gray-600/30',
-        'CSS': 'bg-pink-600/20 text-pink-400 border-pink-600/30',
-        'TypeScript': 'bg-blue-600/20 text-blue-400 border-blue-600/30',
-        'State Management': 'bg-green-600/20 text-green-400 border-green-600/30',
-        'Accessibility': 'bg-purple-600/20 text-purple-400 border-purple-600/30'
-      }
-      return colors[category] || 'bg-purple-600/20 text-purple-400 border-purple-600/30'
-    }
+        React: "bg-blue-600/20 text-blue-400 border-blue-600/30",
+        "Next.js": "bg-gray-600/20 text-gray-400 border-gray-600/30",
+        CSS: "bg-pink-600/20 text-pink-400 border-pink-600/30",
+        TypeScript: "bg-blue-600/20 text-blue-400 border-blue-600/30",
+        "State Management":
+          "bg-green-600/20 text-green-400 border-green-600/30",
+        Accessibility: "bg-purple-600/20 text-purple-400 border-purple-600/30",
+      };
+      return (
+        colors[category] ||
+        "bg-purple-600/20 text-purple-400 border-purple-600/30"
+      );
+    };
 
     return (
-      <Card 
+      <Card
         ref={ref}
         className={cn(
-          "bg-gray-800/50 border-gray-700 hover:border-purple-600/50 transition-all duration-300 hover:transform hover:scale-105 overflow-hidden group",
-          className
+          "bg-gray-800/50 border-gray-700 hover:border-purple-600/50 transition-all duration-300 hover:transform hover:scale-105 overflow-hidden group animate-fade-in",
+          className,
         )}
-        data-aos="fade-up"
-        data-aos-delay={aosDelay}
       >
         {/* Blog Image */}
         <div className="relative h-48 overflow-hidden">
-          <img
+          <Image
             src={image}
             alt={title}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+            fill
+            className="object-cover group-hover:scale-110 transition-transform duration-300"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            placeholder="blur"
+            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
           />
           <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          
+
           {/* Category Badge */}
           <div className="absolute top-4 left-4">
-            <Badge className={getCategoryColor(category)}>
-              {category}
-            </Badge>
+            <Badge className={getCategoryColor(category)}>{category}</Badge>
           </div>
         </div>
 
@@ -105,9 +102,9 @@ const BlogCard = React.forwardRef<HTMLDivElement, BlogCardProps>(
           </Button>
         </CardContent>
       </Card>
-    )
-  }
-)
-BlogCard.displayName = "BlogCard"
+    );
+  },
+);
+BlogCard.displayName = "BlogCard";
 
-export { BlogCard }
+export { BlogCard };

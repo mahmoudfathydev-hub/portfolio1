@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "./card";
 import { NewButton } from "./new-button";
 import { TechStack } from "./tech-stack";
 import { ExternalLink, Github } from "lucide-react";
+import Image from "next/image";
 
 interface ProjectCardProps {
   title: string;
@@ -13,7 +14,6 @@ interface ProjectCardProps {
   liveUrl?: string;
   githubUrl?: string;
   className?: string;
-  aosDelay?: number;
 }
 
 const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
@@ -26,7 +26,6 @@ const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
       liveUrl = "#",
       githubUrl = "#",
       className,
-      aosDelay = 0,
     },
     ref,
   ) => {
@@ -34,18 +33,20 @@ const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
       <Card
         ref={ref}
         className={cn(
-          "bg-gray-900/50 border-gray-700 hover:border-purple-600/50 transition-all duration-300 hover:transform hover:scale-105 overflow-hidden group",
+          "bg-gray-900/50 border-gray-700 hover:border-purple-600/50 transition-all duration-300 hover:transform hover:scale-105 overflow-hidden group animate-fade-in",
           className,
         )}
-        data-aos="fade-up"
-        data-aos-delay={aosDelay}
       >
         {/* Project Image */}
         <div className="relative h-48 overflow-hidden">
-          <img
+          <Image
             src={image}
             alt={title}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+            fill
+            className="object-cover group-hover:scale-110 transition-transform duration-300"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            placeholder="blur"
+            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
           />
           <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         </div>

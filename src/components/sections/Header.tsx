@@ -23,8 +23,7 @@ const Header = () => {
     { label: "Gallery", href: "/gallery" },
     { label: "About", href: "#about" },
     { label: "Expertise", href: "#expertise" },
-    { label: "Blog", href: "#blog" },
-    { label: "Contact", href: "#contact" },
+    { label: "Blog", href: "#blog" }
   ];
 
   return (

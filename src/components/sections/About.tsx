@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -19,7 +17,7 @@ const About = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-310 mx-auto">
-          <div className="text-center mb-16" data-aos="fade-up">
+          <div className="text-center mb-16 animate-fade-in">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
               About <span className="text-purple-500">Me</span>
             </h2>
